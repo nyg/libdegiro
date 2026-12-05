@@ -12,10 +12,6 @@ on:
           - minor
           - major
 
-env:
-  NODE_VERSION: '26.5.0'
-  PNPM_VERSION: '11.18.0'
-
 concurrency:
   group: release
   cancel-in-progress: false
@@ -41,12 +37,10 @@ jobs:
           token: ${{ secrets.RELEASE_TOKEN }}
 
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-        with:
-          version: ${{ env.PNPM_VERSION }}
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          node-version: 26.13.1
           registry-url: 'https://registry.npmjs.org'
           cache: pnpm
 
